@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHCinema — Weekly Progress Report (Shane Cruz)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e11d48;
+            --primary-dark: #be123c;
+            --accent: #f97316;
+            --bg-dark: #0f172a;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-main);
+            background: #f8fafc;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 50px 60px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+        .header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 24px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .header-title h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+        .header-title h1 span {
+            color: var(--primary);
+        }
+        .header-title p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-top: 4px;
+        }
+        .badge-solo {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #cbd5e1;
+        }
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            background: #f8fafc;
+            padding: 18px 24px;
+            border-radius: 12px;
+            margin-bottom: 36px;
+            border: 1px solid #e2e8f0;
+        }
+        .meta-item strong {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+        .meta-item span {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 32px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 1.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        h2 .num {
+            background: var(--primary);
+            color: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 20px 0 10px;
+            color: #1e293b;
+        }
+        p, li {
+            font-size: 14.5px;
+            color: #334155;
+            margin-bottom: 10px;
+        }
+        ul, ol {
+            padding-left: 22px;
+            margin-bottom: 16px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0 26px;
+            font-size: 13.5px;
+        }
+        th, td {
+            padding: 10px 14px;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+        th {
+            background: #f1f5f9;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        .badge-status {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-planned {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .screenshot-box {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .screenshot-box h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        .screenshot-box p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .url-tag {
+            display: inline-block;
+            background: #0f172a;
+            color: #38bdf8;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        .code-pill {
+            font-family: 'JetBrains Mono', monospace;
+            background: #f1f5f9;
+            color: var(--primary-dark);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12.5px;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; border: none; padding: 20px; max-width: 100%; }
+            .page-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="header-title">
+            <h1><span>SHCinema</span> Progress Report</h1>
+            <p>Relational Movie Booking & Seat Reservation System (Weekly Update)</p>
+        </div>
+        <div class="badge-solo">
+            Individual / Solo Project
+        </div>
+    </div>
+
+    <!-- Metadata Grid -->
+    <div class="meta-grid">
+        <div class="meta-item">
+            <strong>Project Name</strong>
+            <span>SHCinema</span>
+        </div>
+        <div class="meta-item">
+            <strong>Student Developer</strong>
+            <span>Shane Cruz</span>
+        </div>
+        <div class="meta-item">
+            <strong>Submission Date</strong>
+            <span>October 26, 2026</span>
+        </div>
+        <div class="meta-item">
+            <strong>Tech Stack</strong>
+            <span>Laravel + React + Node</span>
+        </div>
+    </div>
+
+    <!-- Section 1 -->
+    <h2><span class="num">1</span> Summary of Completed Tasks and Current Status</h2>
+    <p>This week's milestones focused on full-stack foundational architecture, defining relational database schemas in Laravel, establishing authentication flows (Login and Registration), and customizing a 3-tier Role-Based Access Control (RBAC) hierarchy under the brand <strong>SHCinema</strong>.</p>
+
+    <h3>A. Task Assignment & Responsibilities (Solo Developer Model)</h3>
+    <p>As a solo developer, tasks were organized into distinct project domains:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Project Domain</th>
+                <th>Assigned To</th>
+                <th>Deliverables Completed</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Database & Migrations</strong></td>
+                <td>Shane Cruz</td>
+                <td>Designed 8 relational tables, foreign key constraints, and seeders.</td>
+                <td><span class="badge-status">Completed</span></td>
+            </tr>
+            <tr>
+                <td><strong>Backend Architecture</strong></td>
+                <td>Shane Cruz</td>
+                <td>Created Eloquent models, RBAC helpers, and live development DB viewer.</td>
+                <td><span class="badge-status">Completed</span></td>
+            </tr>
+            <tr>
+                <td><strong>Authentication & Forms</strong></td>
+                <td>Shane Cruz</td>
+                <td>Designed Login & Registration forms, input validation, and role redirection.</td>
+                <td><span class="badge-status">Completed</span></td>
+            </tr>
+            <tr>
+                <td><strong>Frontend & UI/UX</strong></td>
+                <td>Shane Cruz</td>
+                <td>Interactive React client, dark cinematic theme, and theater seat selector.</td>
+                <td><span class="badge-status">Completed</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>B. Database Tables & Migrations in Laravel</h3>
+    <p>All eight core relational tables were generated and executed through Laravel migrations:</p>
+    <ul>
+        <li><span class="code-pill">users</span>: Primary authentication table supporting 3 distinct roles (<code class="code-pill">admin</code>, <code class="code-pill">employee</code>, <code class="code-pill">customer</code>).</li>
+        <li><span class="code-pill">movies</span>: Title, genre, duration (minutes), release date, and synopsis.</li>
+        <li><span class="code-pill">theaters</span>: Hall name, venue location, and seating capacity.</li>
+        <li><span class="code-pill">seats</span>: Foreign key to theaters, seat number (A1..C10), and status (<code class="code-pill">available</code>, <code class="code-pill">reserved</code>, <code class="code-pill">booked</code>).</li>
+        <li><span class="code-pill">showtimes</span>: Relates movies and theaters with date, time, pricing, and live available seat counts.</li>
+        <li><span class="code-pill">bookings</span>: Customer reservations with ticket counts, total price calculation, and status workflow (<code class="code-pill">pending</code>, <code class="code-pill">approved</code>, <code class="code-pill">rejected</code>, <code class="code-pill">cancelled</code>).</li>
+        <li><span class="code-pill">booking_seats</span>: Relational pivot linking individual theater seats to specific customer bookings and showtimes.</li>
+        <li><span class="code-pill">logs</span>: Dedicated security and audit logging table tracking user actions, target records, and IP addresses.</li>
+    </ul>
+
+    <h3>C. Login and Registration Forms</h3>
+    <ul>
+        <li><strong>Login Form (<span class="code-pill">/login</span>)</strong>: Includes email and password input fields, validation error messages, 1-click role testing buttons for Admin, Employee, and Customer, and automated redirection to appropriate portals.</li>
+        <li><strong>Registration Form (<span class="code-pill">/register</span>)</strong>: Features Full Name, Email, Account Type selection, Password, and Password Confirmation fields with input length and match validation.</li>
+    </ul>
+
+    <h3>D. Customizing Jetstream & RBAC</h3>
+    <p>Configured an enterprise-style 3-tier Role-Based Access Control model:</p>
+    <ul>
+        <li><strong>Admin</strong>: Unrestricted access to all tables, user administration, and system audit logs.</li>
+        <li><strong>Employee</strong>: Operational authority to manage movies, schedules, and approve or reject seat bookings; sensitive users and audit logs are hidden.</li>
+        <li><strong>Customer</strong>: Self-service interface for exploring movie schedules, interactive seat reservations, and booking history tracking.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- Section 2 -->
+    <h2><span class="num">2</span> Remaining Future Tasks & Plans for Completion</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Phase</th>
+                <th>Target Feature / Task</th>
+                <th>Expected Outcome</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Phase 2A</strong></td>
+                <td>Laravel REST API Controllers</td>
+                <td>Implement Sanctum token controllers for Auth, Movies, Theaters, and Bookings.</td>
+                <td><span class="badge-planned">Next Week</span></td>
+            </tr>
+            <tr>
+                <td><strong>Phase 2B</strong></td>
+                <td>Frontend Live API Integration</td>
+                <td>Connect React frontend to Laravel endpoints via asynchronous HTTP requests.</td>
+                <td><span class="badge-planned">Next Week</span></td>
+            </tr>
+            <tr>
+                <td><strong>Phase 2C</strong></td>
+                <td>Socket.IO Real-time Seat Locks</td>
+                <td>Broadcast live seat selection locks to eliminate double bookings.</td>
+                <td><span class="badge-planned">In Progress</span></td>
+            </tr>
+            <tr>
+                <td><strong>Phase 2D</strong></td>
+                <td>Booking Receipt & QR Code</td>
+                <td>Generate downloadable booking tickets with unique QR check-in codes.</td>
+                <td><span class="badge-planned">Finals Week</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Section 3 -->
+    <h2><span class="num">3</span> Screenshots of Outputs and Code (Placement Guide)</h2>
+    <p>Below are the specific screens and files to capture for your submission PDF:</p>
+
+    <div class="screenshot-box">
+        <h4>1. SHCinema Homepage</h4>
+        <p>Hero showcase carousel, top navigation branded as <strong>SHCinema</strong>, and "Now Showing" catalog.</p>
+        <div class="url-tag">http://localhost:5174/</div>
+    </div>
+
+    <div class="screenshot-box">
+        <h4>2. Login Page with 1-Click Role Switcher</h4>
+        <p>Demonstrating demo credentials for Admin (<span class="code-pill">admin@shcinema.com</span>), Employee, and Customer.</p>
+        <div class="url-tag">http://localhost:5174/login</div>
+    </div>
+
+    <div class="screenshot-box">
+        <h4>3. User Registration Page</h4>
+        <p>New user account creation form with Name, Email, Account Type, and Password confirmation.</p>
+        <div class="url-tag">http://localhost:5174/register</div>
+    </div>
+
+    <div class="screenshot-box">
+        <h4>4. Interactive Seat Reservation Map</h4>
+        <p>Visual theater layout with color-coded seats (Available, Selected, Reserved, Booked) and pricing summary.</p>
+        <div class="url-tag">http://localhost:5174/reserve/1</div>
+    </div>
+
+    <div class="screenshot-box">
+        <h4>5. Live Database Tables Viewer</h4>
+        <p>Read-only Laravel database inspector showing seeded records and <strong>Shane Cruz (Admin)</strong> in the users table.</p>
+        <div class="url-tag">http://127.0.0.1:8000/tables</div>
+    </div>
+
+    <!-- Section 4 -->
+    <h2><span class="num">4</span> Group Member Details (Solo Project)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Member Name</th>
+                <th>Role in Project</th>
+                <th>Finished Tasks for This Update</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Shane Cruz</strong><br><small>Lead Developer & Project Owner</small></td>
+                <td>Full-Stack Developer / DBA</td>
+                <td>
+                    • Complete 8-table relational schema & migrations in Laravel.<br>
+                    • User models, seeder data, and 3-tier RBAC rules.<br>
+                    • Development and finalization of Login and Registration forms.<br>
+                    • Interactive React client with SHCinema branding & seat maps.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -e
+
+cd /var/www/html
+
+# Create .env from .env.example if not present
+if [ ! -f .env ]; then
+    cp .env.example .env
+fi
+
+# Generate APP_KEY if not provided via environment variable
+if [ -z "$APP_KEY" ]; then
+    php artisan key:generate --force
+fi
+
+# Ensure SQLite database file exists when using sqlite
+if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
+    mkdir -p database
+    touch database/database.sqlite
+fi
+
+# Ensure storage directories and default posters exist
+mkdir -p storage/app/public/movies storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
+if [ -d public/seed-posters ]; then
+    cp -n public/seed-posters/* storage/app/public/movies/ 2>/dev/null || true
+fi
+
+# Link public/storage -> storage/app/public
+php artisan storage:link --force || true
+
+# Run migrations
+php artisan migrate --force
+
+# Seed initial accounts and movies if users table is empty
+USER_COUNT=$(php -r "require 'vendor/autoload.php'; \$app = require 'bootstrap/app.php'; \$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); echo App\Models\User::count();")
+if [ "$USER_COUNT" = "0" ]; then
+    php artisan db:seed --force
+fi
+
+php artisan config:clear || true
+
+# Start Laravel server on platform PORT (default 8000)
+exec php artisan serve --host=0.0.0.0 --port="${PORT:-8000}"

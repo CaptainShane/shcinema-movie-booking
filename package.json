@@ -1,0 +1,19 @@
+{
+  "name": "movie-booking-system",
+  "version": "1.0.0",
+  "description": "Full-stack movie booking system with Laravel, Node.js, and React",
+  "scripts": {
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:node": "npm run dev --prefix backend/node-api",
+    "dev:laravel": "php backend/laravel-api/artisan serve --port=8000"
+  },
+  "keywords": [
+    "movie-booking",
+    "laravel",
+    "react",
+    "postgres",
+    "redis"
+  ],
+  "author": "",
+  "license": "ISC"
+}

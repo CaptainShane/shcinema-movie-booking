@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  postgres-qa:
+    image: postgres:16-alpine
+    container_name: movie_postgres_qa
+    environment:
+      POSTGRES_DB: movie_booking_qa
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: secretpassword
+    ports:
+      - "5433:5432"
+
+  redis-qa:
+    image: redis:alpine
+    container_name: movie_redis_qa
+    ports:
+      - "6380:6379"
