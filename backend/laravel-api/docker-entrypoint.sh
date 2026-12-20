@@ -8,6 +8,15 @@ if [ ! -f .env ]; then
     cp .env.example .env
 fi
 
+# Persist platform Google OAuth environment variables into .env so php artisan serve receives them
+for VAR in GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET GOOGLE_REDIRECT_URI; do
+    VAL="${!VAR}"
+    if [ -n "$VAL" ]; then
+        grep -v "^${VAR}=" .env > .env.tmp && mv .env.tmp .env || true
+        echo "${VAR}=${VAL}" >> .env
+    fi
+done
+
 # Generate APP_KEY if not provided via environment variable
 if [ -z "$APP_KEY" ]; then
     php artisan key:generate --force
