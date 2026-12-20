@@ -20,7 +20,7 @@ if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
 fi
 
 # Ensure storage directories and default posters exist
-mkdir -p storage/app/public/movies storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
+mkdir -p storage/app/public/movies storage/app/public/avatars storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
 if [ -d public/seed-posters ]; then
     cp -n public/seed-posters/* storage/app/public/movies/ 2>/dev/null || true
 fi

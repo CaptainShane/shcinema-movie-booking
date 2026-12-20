@@ -60,10 +60,10 @@ class AuthAndAdminModulesTest extends TestCase
         $admin = User::where('role', 'admin')->first();
         $this->actingAs($admin);
 
-        // Jetstream Profile view & update
+        // Profile view & update
         $this->get('/user/profile')
             ->assertStatus(200)
-            ->assertSee('Account Settings & Customized Jetstream Profile', false);
+            ->assertSee('Account Profile', false);
 
         $this->post('/user/profile', [
             'name' => 'Shane Cruz (Updated Admin)',
@@ -79,7 +79,7 @@ class AuthAndAdminModulesTest extends TestCase
         // Admin Dashboard, Users, and Logs views
         $this->get('/dashboard')
             ->assertStatus(200)
-            ->assertSee('Administrator Control Center & Jetstream Dashboard', false);
+            ->assertSee('Dashboard', false);
 
         $this->get('/admin/users')
             ->assertStatus(200)

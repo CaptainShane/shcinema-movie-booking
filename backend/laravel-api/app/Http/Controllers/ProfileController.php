@@ -7,12 +7,13 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ProfileController extends Controller
 {
     /**
-     * Display the customized Jetstream user profile view.
+     * Display the user profile view.
      */
     public function show()
     {
@@ -21,7 +22,7 @@ class ProfileController extends Controller
     }
 
     /**
-     * Update the user's profile information.
+     * Update the user's profile information and optional profile photo.
      */
     public function updateProfile(Request $request)
     {
@@ -37,13 +38,23 @@ class ProfileController extends Controller
                 Rule::unique('users', 'email')->ignore($user->user_id, 'user_id'),
             ],
             'role' => ['nullable', 'in:admin,employee,customer'],
+            'profile_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,gif,webp', 'max:2048'],
         ]);
 
-        $user->update([
+        $updateData = [
             'name' => $validated['name'],
             'email' => $validated['email'],
             'role' => $validated['role'] ?? $user->role,
-        ]);
+        ];
+
+        if ($request->hasFile('profile_photo')) {
+            if ($user->profile_photo && Storage::disk('public')->exists($user->profile_photo)) {
+                Storage::disk('public')->delete($user->profile_photo);
+            }
+            $updateData['profile_photo'] = $request->file('profile_photo')->store('avatars', 'public');
+        }
+
+        $user->update($updateData);
 
         Log::create([
             'user_id' => $user->user_id,
@@ -92,4 +103,3 @@ class ProfileController extends Controller
         return back()->with('success', 'Password updated successfully.');
     }
 }
-

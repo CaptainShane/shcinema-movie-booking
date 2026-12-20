@@ -66,7 +66,18 @@
                     @foreach ($users as $u)
                         <tr>
                             <td class="mono">#{{ $u->user_id }}</td>
-                            <td><strong>{{ $u->name }}</strong></td>
+                            <td>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    @if (!empty($u->profile_photo))
+                                        <img src="{{ asset('storage/' . $u->profile_photo) }}" alt="{{ $u->name }}" class="avatar-sm">
+                                    @else
+                                        <span class="avatar-initials" style="width: 28px; height: 28px; font-size: 12px;">
+                                            {{ strtoupper(substr($u->name, 0, 1)) }}
+                                        </span>
+                                    @endif
+                                    <strong>{{ $u->name }}</strong>
+                                </div>
+                            </td>
                             <td>{{ $u->email }}</td>
                             <td><span class="badge badge-{{ $u->role }}">{{ $u->role }}</span></td>
                             <td>{{ $u->bookings_count }}</td>

@@ -178,40 +178,40 @@
             transition: all 0.15s ease;
         }
         .btn-primary {
-            background: var(--primary);
-            color: #fff;
+            background: #e11d48;
+            color: #ffffff;
         }
         .btn-primary:hover {
-            background: var(--primary-hover);
+            background: #be123c;
         }
         .btn-secondary {
-            background: var(--surface-2);
-            color: var(--text);
-            border-color: var(--border);
+            background: #334155;
+            color: #ffffff;
+            border-color: #334155;
         }
         .btn-secondary:hover {
-            border-color: var(--muted);
+            background: #475569;
         }
         .btn-success {
-            background: rgba(16, 185, 129, 0.18);
-            color: #34d399;
-            border-color: rgba(16, 185, 129, 0.35);
+            background: #16a34a;
+            color: #ffffff;
+            border-color: #16a34a;
         }
         .btn-success:hover {
-            background: rgba(16, 185, 129, 0.3);
+            background: #15803d;
         }
         .btn-danger {
-            background: rgba(239, 68, 68, 0.18);
-            color: #f87171;
-            border-color: rgba(239, 68, 68, 0.35);
+            background: #dc2626;
+            color: #ffffff;
+            border-color: #dc2626;
         }
         .btn-danger:hover {
-            background: rgba(239, 68, 68, 0.3);
+            background: #b91c1c;
         }
         .btn-sm {
-            padding: 5px 10px;
+            padding: 5px 11px;
             font-size: 12px;
-            border-radius: 6px;
+            border-radius: 5px;
             white-space: nowrap;
         }
         .table-wrap {
@@ -247,19 +247,48 @@
             display: inline-flex;
             align-items: center;
             padding: 3px 9px;
-            border-radius: 999px;
+            border-radius: 4px;
             font-size: 11px;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.03em;
             white-space: nowrap;
+            color: #ffffff;
         }
-        .badge-admin { background: rgba(225, 29, 72, 0.2); color: #fb7185; border: 1px solid rgba(225, 29, 72, 0.35); }
-        .badge-employee { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.35); }
-        .badge-customer { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.35); }
-        .badge-approved, .badge-available { background: rgba(16, 185, 129, 0.18); color: #34d399; }
-        .badge-pending, .badge-reserved { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
-        .badge-rejected, .badge-booked { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+        .badge-admin { background: #e11d48; color: #ffffff; }
+        .badge-employee { background: #4f46e5; color: #ffffff; }
+        .badge-customer { background: #2563eb; color: #ffffff; }
+        .badge-approved, .badge-available { background: #16a34a; color: #ffffff; }
+        .badge-pending, .badge-reserved { background: #d97706; color: #ffffff; }
+        .badge-rejected, .badge-booked { background: #dc2626; color: #ffffff; }
+        .avatar-sm {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #475569;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .avatar-lg {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #475569;
+            display: block;
+        }
+        .avatar-initials {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #ffffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
         .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #f59e0b; white-space: nowrap; }
         .stats-grid {
             display: grid;

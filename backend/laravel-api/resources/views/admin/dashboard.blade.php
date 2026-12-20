@@ -3,13 +3,23 @@
 @section('title', 'Administrator Dashboard · SHCinema')
 
 @section('header')
-    <div>
-        <h1>Administrator Control Center & Jetstream Dashboard</h1>
-        <p>Centralized management for Movies, Theaters, Showtimes, Reservations Approval, Users, and Audit Logs</p>
+    <div style="display: flex; align-items: center; gap: 14px;">
+        @if (auth()->check() && !empty(auth()->user()->profile_photo))
+            <img src="{{ asset('storage/' . auth()->user()->profile_photo) }}" alt="{{ auth()->user()->name }}" class="avatar-lg" style="width: 52px; height: 52px;">
+        @elseif (auth()->check())
+            <div class="avatar-initials" style="width: 52px; height: 52px; font-size: 20px;">
+                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+            </div>
+        @endif
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back, {{ auth()->user()->name ?? 'Administrator' }} &mdash; manage movies, theaters, showtimes, and reservations</p>
+        </div>
     </div>
     <div style="display: flex; gap: 8px;">
-        <a href="{{ route('movies.index') }}" class="btn btn-secondary btn-sm">🎬 Movies Module</a>
-        <a href="{{ route('bookings.index') }}" class="btn btn-primary btn-sm">🎟️ Manage Bookings</a>
+        <a href="{{ route('profile.show') }}" class="btn btn-secondary btn-sm">Edit Profile Photo</a>
+        <a href="{{ route('movies.index') }}" class="btn btn-secondary btn-sm">Movies</a>
+        <a href="{{ route('bookings.index') }}" class="btn btn-primary btn-sm">Manage Bookings</a>
     </div>
 @endsection
 
@@ -109,8 +119,19 @@
                             <tr>
                                 <td class="mono">#{{ $b->booking_id }}</td>
                                 <td>
-                                    <strong>{{ $b->user->name ?? 'Customer' }}</strong>
-                                    <div style="font-size: 11.5px; color: var(--muted);">{{ $b->user->email ?? '' }}</div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        @if (!empty($b->user->profile_photo))
+                                            <img src="{{ asset('storage/' . $b->user->profile_photo) }}" alt="{{ $b->user->name }}" class="avatar-sm">
+                                        @else
+                                            <span class="avatar-initials" style="width: 28px; height: 28px; font-size: 12px;">
+                                                {{ strtoupper(substr($b->user->name ?? 'C', 0, 1)) }}
+                                            </span>
+                                        @endif
+                                        <div>
+                                            <strong>{{ $b->user->name ?? 'Customer' }}</strong>
+                                            <div style="font-size: 11.5px; color: var(--muted);">{{ $b->user->email ?? '' }}</div>
+                                        </div>
+                                    </div>
                                 </td>
                                 <td>
                                     <strong>{{ $b->movie->title ?? ($b->showtime->movie->title ?? 'Movie') }}</strong>

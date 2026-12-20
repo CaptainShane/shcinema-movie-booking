@@ -59,8 +59,15 @@
         <div style="display: flex; align-items: center; gap: 8px; white-space: nowrap;">
             @auth
                 <span class="badge badge-{{ auth()->user()->role }}">{{ auth()->user()->role }}</span>
-                <a href="{{ route('profile.show') }}" class="btn btn-secondary btn-sm">
-                    {{ auth()->user()->name }}
+                <a href="{{ route('profile.show') }}" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 7px;">
+                    @if (!empty(auth()->user()->profile_photo))
+                        <img src="{{ asset('storage/' . auth()->user()->profile_photo) }}" alt="{{ auth()->user()->name }}" class="avatar-sm" style="width: 22px; height: 22px;">
+                    @else
+                        <span class="avatar-initials" style="width: 22px; height: 22px; font-size: 11px;">
+                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                        </span>
+                    @endif
+                    <span>{{ auth()->user()->name }}</span>
                 </a>
                 <form method="POST" action="{{ route('logout') }}" style="display: inline;">
                     @csrf
