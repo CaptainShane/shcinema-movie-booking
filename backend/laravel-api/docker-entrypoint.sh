@@ -21,8 +21,9 @@ fi
 
 # Ensure storage directories and default posters exist
 mkdir -p storage/app/public/movies storage/app/public/avatars storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
+# Copy committed posters into storage/app/public/movies
 if [ -d public/seed-posters ]; then
-    cp -n public/seed-posters/* storage/app/public/movies/ 2>/dev/null || true
+    cp -f public/seed-posters/* storage/app/public/movies/ 2>/dev/null || true
 fi
 
 # Link public/storage -> storage/app/public
@@ -31,10 +32,12 @@ php artisan storage:link --force || true
 # Run migrations
 php artisan migrate --force
 
-# Seed initial accounts and movies if users table is empty
+# Seed initial accounts if users table is empty, and always sync latest seeded movies
 USER_COUNT=$(php -r "require 'vendor/autoload.php'; \$app = require 'bootstrap/app.php'; \$app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); echo App\Models\User::count();")
 if [ "$USER_COUNT" = "0" ]; then
     php artisan db:seed --force
+else
+    php artisan db:seed --class=MovieSeeder --force
 fi
 
 php artisan config:clear || true
