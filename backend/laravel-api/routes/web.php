@@ -24,12 +24,14 @@ use Illuminate\Support\Facades\Schema;
 Route::get('/', [MovieController::class, 'customerIndex'])->name('home');
 Route::get('/movies/customer', [MovieController::class, 'customerIndex'])->name('movies.customer');
 
-// Authentication Routes (Login, Registration & Logout)
+// Authentication Routes (Login, Registration, Google OAuth & Logout)
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google');
+Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
 
 // Authenticated Routes (All Logged-In Users: Admin, Employee, Customer)
 Route::middleware(['auth'])->group(function () {
