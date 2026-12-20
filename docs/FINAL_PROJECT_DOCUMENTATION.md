@@ -4,7 +4,7 @@
 **Student Name:** Shane Cruz (Individual Project)  
 **Section:** [Insert Your Section]  
 **Project Title:** SHCinema - Movie Booking System  
-**Hosted Website Link:** `[Paste your live Render / DigitalOcean / InfinityFree URL here]`
+**Hosted Website Link:** https://shcinema-movie-booking.onrender.com
 
 ---
 

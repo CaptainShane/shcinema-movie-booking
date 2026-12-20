@@ -22,12 +22,12 @@
 
                 <div class="form-group">
                     <label for="name" class="form-label">Full Name</label>
-                    <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus class="form-control" placeholder="e.g. Shane Developer">
+                    <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus class="form-control" placeholder="e.g. Juan Dela Cruz">
                 </div>
 
                 <div class="form-group">
                     <label for="email" class="form-label">Email Address</label>
-                    <input id="email" type="email" name="email" value="{{ old('email') }}" required class="form-control" placeholder="shane@moviebooking.com">
+                    <input id="email" type="email" name="email" value="{{ old('email') }}" required class="form-control" placeholder="juandelacruz@shcinema.com">
                 </div>
 
                 <div class="form-group">
